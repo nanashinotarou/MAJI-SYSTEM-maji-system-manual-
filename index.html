@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAJI SYSTEM - 使い方ガイド</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+        :root {
+            --bg-base: #fcf8fa;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --primary-pink: #e03175;
+            --primary-light: #fbe6ee;
+            --card-bg: #ffffff;
+            
+            --chatgpt-color: #059669; /* 翡翠色 */
+            --claude-color: #d97757;  /* テラコッタ */
+            --gemini-color: #2563eb;  /* ブルー */
+
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-pink);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 0;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* パネル（カード）デザイン */
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid rgba(224, 49, 117, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            color: var(--primary-pink);
+            font-size: 1.2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            flex-grow: 1;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #f0fdfa; /* 薄いミントグリーン */
+            border-left: 4px solid #0d9488;
+            padding: 1.2rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 2rem 0;
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0f766e;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #115e59;
+        }
+
+        .warning-box {
+            background: #fff1f2;
+            border-left: 4px solid #e11d48;
+            padding: 1.2rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h4 {
+            margin: 0 0 0.5rem 0;
+            color: #be123c;
+            font-size: 1.1rem;
+        }
+
+        .warning-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #881337;
+        }
+
+        /* AIキャラクターのグリッド */
+        .ai-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .ai-card {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--bg-base);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            align-items: flex-start;
+            transition: transform 0.2s;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ai-icon-wrapper {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .gemini .ai-icon-wrapper { background: var(--gemini-color); }
+        .chatgpt .ai-icon-wrapper { background: var(--chatgpt-color); }
+        .claude .ai-icon-wrapper { background: var(--claude-color); }
+
+        .ai-info h3 {
+            margin: 0 0 0.2rem 0;
+            font-size: 1.2rem;
+        }
+
+        .ai-role {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--text-muted);
+            border: 1px solid #eaeaea;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .ai-info p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 使い方ステップ */
+        .step-container {
+            margin-top: 2rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary-pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .step-content h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .step-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* テーブル風比較 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comparison-table th {
+            background: var(--primary-light);
+            color: var(--primary-pink);
+            font-weight: 700;
+            width: 30%;
+        }
+
+        .comparison-table td {
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">TOOL GUIDE</div>
+            <h1>MAJI SYSTEM 使い方ガイド</h1>
+            <div class="subtitle">複数のAIに「議論」させて、最高のアイデアを導き出すツール</div>
+        </header>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">🎯</div>
+                <h2>本日の研修ねらい（ツールの目的）</h2>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>AI同士に議論させ、多角的な視点を獲得する</h4>
+                <p>1つのAIに質問するだけでは、どうしても回答に偏りが出たり、アイデアが広がりにくかったりします。このツールは、3つの異なるAIを同時に動かし、お互いの意見に対して「反論」や「深掘り」をさせることで、人間一人では思いつかないような立体的で客観的な結論を導き出すことを目的としています。</p>
+            </div>
+
+            <p>
+                アニメ『新世紀エヴァンゲリオン』に登場する、3つの人格で合議を行う「MAGIシステム」をモデルにしています。AIの得意分野を活かして、あなたの悩みを徹底的にブレストしましょう！
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">👥</div>
+                <h2>3つのAIの「素の個性」とUI上の配役</h2>
+            </div>
+            <p><strong>【重要】本ツールは、各AIに対して特殊なキャラクター設定（プロンプトによる配役指示や独自カスタム）を一切行っていません。すべて「素の（通常状態の）AI」に対して中立なテーマを投げています。</strong><br>
+            しかし、開発元（Google、OpenAI、Anthropic）の設計思想や学習データ構造の違いにより、同じ質問をしてもそれぞれの「素の傾向」がはっきりと分かれます。<br>
+            本ツールでは、この自然に生じる意見の多角性をエヴァンゲリオンのMAGIシステムに見立てて、UI上で以下のような「配役名」を添えています。</p>
+            
+            <div class="ai-grid">
+                <div class="ai-card gemini">
+                    <div class="ai-icon-wrapper">G</div>
+                    <div class="ai-info">
+                        <h3>Gemini</h3>
+                        <span class="ai-role">BALTHASAR（守りの判断）としての傾向</span>
+                        <p>Googleの広大なデータに基づく網羅性が特徴です。実用性や安全性を重視し、「実現可能性」や「地に足の着いた現実的なリスク」を指摘する、安定感のある意見を出しやすい傾向があります。</p>
+                    </div>
+                </div>
+                
+                <div class="ai-card chatgpt">
+                    <div class="ai-icon-wrapper">C</div>
+                    <div class="ai-info">
+                        <h3>ChatGPT</h3>
+                        <span class="ai-role">CASPER（直感とひらめき）としての傾向</span>
+                        <p>表現力が豊かで、ユーザーに寄り添う能力に長けています。多角的な視点から「直感的なアイデア出し」や、枠にとらわれない「クリエイティブな突破口」を提案しやすい傾向があります。</p>
+                    </div>
+                </div>
+
+                <div class="ai-card claude">
+                    <div class="ai-icon-wrapper">Cl</div>
+                    <div class="ai-info">
+                        <h3>Claude</h3>
+                        <span class="ai-role">MELCHIOR（理性の番人）としての傾向</span>
+                        <p>高度な推論能力と厳密性を持っています。感情論に流されず、論理的かつ客観的に物事を分析し、「構造的な矛盾がないか」を精査する役割に自然と収まりやすい傾向があります。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">⚙️</div>
+                <h2>ツールの仕組みと事前準備</h2>
+            </div>
+            
+            <p>このシステムは、よくある「API連携」ではなく、<strong>拡張機能を使って皆さんのブラウザ画面を直接操作する</strong>仕組みを採用しています。</p>
+
+            <div class="highlight-box">
+                <h4>なぜAPIを使わないのか？（完全無料の実現）</h4>
+                <p>API経由で複数の最新AIを同時に動かすと、あっという間に高額な従量課金が発生してしまいます。このツールは「画面上のボタンを代わりに押す・テキストを入力する」という自動操縦によって、課金を完全に回避し、無料で高度なシミュレーションを行えるように設計されています。</p>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ 必須：あらかじめご自身でログインを済ませてください</h4>
+                <p>最近のAIサイトはボット（自動化プログラム）による不正アクセスへのセキュリティが非常に厳しくなっており、ツールが自動でログイン画面を突破することは困難です。そのため、ツールを実行する前に、<strong>ご自身のGoogleアカウント等で、それぞれのAIサービスにあらかじめログインしておく</strong>必要があります。</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">🚀</div>
+                <h2>使い方ステップ</h2>
+            </div>
+            
+            <div class="step-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>準備：拡張機能の導入とログイン</h4>
+                        <p>まずは以下のリンクからChrome拡張機能（ZIPファイル）をダウンロードし、ブラウザに追加してください。<br>
+                        <a href="https://drive.google.com/file/d/1h1-I4qvuUhXgEtUqzYFR5NiUoblyYqtF/view?usp=drive_link" target="_blank" style="color: var(--primary-pink); font-weight: bold; text-decoration: underline; display: inline-block; margin: 0.5rem 0;">🔗 MAJI SYSTEM 拡張機能をダウンロード (Google Drive)</a><br>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">※リンク先を開いたら、画面の左上（または右上）にある<strong>「ダウンロード（↓）」アイコン</strong>をクリックして保存してください。</span></p>
+                        
+                        <div style="background: #fdf2f6; border: 1px dashed #f472b6; padding: 1rem; border-radius: 8px; margin: 1rem 0; font-size: 0.9rem; line-height: 1.6;">
+                            <strong style="color: var(--primary-pink);">【拡張機能のインストール手順】</strong><br>
+                            1. ダウンロードしたZIPファイルを<strong>解凍（すべて展開）</strong>します。<br>
+                            2. ChromeのURLバーに <code>chrome://extensions/</code> と入力して「拡張機能」設定ページを開きます。<br>
+                            3. 画面右上の<strong>「デベロッパー モード」</strong>をオン（青色）にします。<br>
+                            4. 左上に現れる<strong>「パッケージ化されていない拡張機能を読み込む」</strong>ボタンをクリックし、解凍したフォルダを選択すれば完了です。
+                            <p style="margin: 0.8rem 0 0 0; font-size: 0.85rem; color: #d63384;">
+                                <em>※なぜ公式ストアから入れないの？</em><br>
+                                他社サービス（各AIサイト）の画面を直接操作するツールはストアの審査に通りにくく、またAI側の画面変更でツールが止まった際の「修正版の再審査」にも数日かかってしまいます。万が一の際もすぐに修正版をお渡しして復旧できるよう、あえてZIP形式を採用しています。
+                            </p>
+                        </div>
+
+                        <p>※ インストール後、<a href="https://chatgpt.com/" target="_blank" style="color: #10a37f; text-decoration: none; font-weight: bold;"><img src="icons/chatgpt.png" width="16" height="16" style="vertical-align: middle; margin-right: 4px; border-radius: 4px;">ChatGPT</a>、<a href="https://claude.ai/" target="_blank" style="color: #d97757; text-decoration: none; font-weight: bold;"><img src="icons/claude.png" width="16" height="16" style="vertical-align: middle; margin-right: 4px; border-radius: 4px;">Claude</a>、<a href="https://gemini.google.com/" target="_blank" style="color: #1a73e8; text-decoration: none; font-weight: bold;"><img src="icons/gemini.png" width="16" height="16" style="vertical-align: middle; margin-right: 4px; border-radius: 4px;">Gemini</a> をそれぞれブラウザで開き、手動でログインを済ませておいてください。</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>AIタブを展開する</h4>
+                        <p>ブラウザ右上の拡張機能アイコンから「MAJI SYSTEM」を起動し、「AIタブを準備」ボタンを押します。3つのAI画面が別ウィンドウで自動展開され、ログイン状態が「緑色（準備完了）」になればOKです。</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>テーマとスタンスを決める</h4>
+                        <p>議論させたいテーマを入力します。また、「パーソナライズ重視（自分事に寄り添ってほしい）」か、「客観性重視（一般論として冷静に比較してほしい）」かを選べます。</p>
+
+                        <div class="highlight-box">
+                            <h4>討論モードと討論スタイルを選べます</h4>
+                            <p>
+                                <strong>討論モード</strong>は以下の3つから選べます。<br>
+                                ・フリー（手動・無制限）: 1ターンごとにあなたが進行します。<br>
+                                ・3ラウンド自動: R1→R2→R3 を自動で進め、最後に投票判定まで一気に進みます。<br>
+                                ・3ラウンド手動: 各ラウンド完了で停止し、あなたが「次のラウンドへ」を押して進めます。<br><br>
+                                <strong>討論スタイル</strong>は「徹底抗戦 / 合意形成」を切り替えられます。<br>
+                                ・徹底抗戦: 弱点を指摘し合い、立場を明確にしたガチ討論になります。<br>
+                                ・合意形成: 相手の良い点を認めつつ、共通点を重視して建設的に発展します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>議論を見守る（ループ開始）</h4>
+                        <p>「ループ開始」を押すと、3つのAIが一斉に考え始めます。ツール上にそれぞれの「3行要約」が表示されるので、意見の違いを見比べてみましょう。</p>
+                        <p style="margin-top: 0.8rem;">
+                            3ラウンドモードでは画面上に <strong>Round 1/3〜Round 3/3</strong> の進行状況が表示されます。<br>
+                            3ラウンド手動の場合は、各Round完了後に停止して「次のラウンドへ」ボタンが表示されます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>あなたが「ファシリテーター」になる</h4>
+                        <p>1ターン目が終わると、「ChatGPTの意見をもっと深掘りさせよう」「別の視点を入れてみよう」など、次の展開をあなたが選べます。納得のいく結論が出るまで議論を導いてください！</p>
+
+                        <div class="highlight-box">
+                            <h4>「一言言う…」で、途中でも判定後でも全AIにコメントできます</h4>
+                            <p>
+                                介入画面（intervention）と、最終判定画面（verdict）のどちらにも <strong>「一言言う…」</strong> があります。<br>
+                                あなたのコメントを送ると、3つのAIがそれぞれ返答します。判定後は判定画面に留まったまま返答が表示されます。
+                            </p>
+                        </div>
+
+                        <div class="warning-box">
+                            <h4>ホームへ戻る（AIタブは閉じません）</h4>
+                            <p>
+                                最終判定画面の <strong>「ホームへ戻る」</strong> は、AIタブ/ウィンドウを閉じずに設定画面へ戻ります。<br>
+                                新しいテーマで続けたい場合は、ここからテーマを入力して再開できます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button style="background: var(--primary-pink); color: white; border: none; padding: 1rem 3rem; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(224, 49, 117, 0.3);">
+                さっそく議論を始める
+            </button>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">※まずはブラウザの拡張機能アイコンをクリックしてツールを起動してください</p>
+        </div>
+    </div>
+</body>
+</html>
